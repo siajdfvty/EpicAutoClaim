@@ -1,4 +1,5 @@
 build/
 *.idsig
 out/*.zip
+out/EpicAutoClaim-v1.0.apk
 .DS_Store
