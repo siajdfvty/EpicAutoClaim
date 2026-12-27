@@ -11,6 +11,16 @@
 > 本项目为独立实现：**没有读取、引用或混入任何个人旧项目的代码、资源、界面或数据**；
 > 仅在公开信息层面参考了下列 GitHub 开源项目的接口用法与页面选择经验（见「来源与致谢」）。
 
+## 应用界面
+
+<table>
+<tr>
+<td align="center"><img src="screenshots/09_app_home.png" width="230"><br>首页</td>
+<td align="center"><img src="screenshots/10_app_summary.png" width="230"><br>领取完成</td>
+<td align="center"><img src="screenshots/11_app_claim_progress.png" width="230"><br>自动领取中</td>
+</tr>
+</table>
+
 ---
 
 ## 一、功能
