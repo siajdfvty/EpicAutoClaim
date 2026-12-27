@@ -1,21 +1,19 @@
-# Epic 自动领取（EpicAutoClaim）v2.0.1（v1.0 起步精简版）
+# Epic 自动领取（EpicAutoClaim）v2.0.1
 
-从 v1.0 重新起步，在「官方周免 + WebView 自动领取」的基础上只新增 5 项能力：
-**安卓手游限免、限时礼包/DLC（只收限时免费）、发行商限免、每行「领取 / 不领取」开关、Epic 加码好礼**。
-不含「历史限免页」，也不做「多地区合并」——各分类按单一地区口径查询。
+安卓端 Epic 限免自动领取工具，支持 **官方周免、安卓手游限免、限时礼包/DLC（只收限时免费）、发行商限免、Epic 加码好礼**。
 
-- 包名：`com.epicautoclaim.app`（与 v1.0 相同，可直接覆盖安装）
+- 包名：`com.epicautoclaim.app`
 - 安装包：`out/EpicAutoClaim-v2.0.1.apk`（约 158 KB，minSdk 24 / targetSdk 34，纯 Java，无第三方依赖、无 Gradle）
 - 版本：versionCode 3 / versionName 2.0.1
 - 权限：`INTERNET`、`ACCESS_NETWORK_STATE`、`POST_NOTIFICATIONS`、`RECEIVE_BOOT_COMPLETED`
 - 界面语言：中文
 
-> 本项目为独立重写的实现：**没有读取、引用或混入任何个人旧项目/旧版本的代码、资源、界面或数据**；
+> 本项目为独立实现：**没有读取、引用或混入任何个人旧项目的代码、资源、界面或数据**；
 > 仅在公开信息层面参考了下列 GitHub 开源项目的接口用法与页面选择经验（见「来源与致谢」）。
 
 ---
 
-## 一、相比 v1.0 新增了什么
+## 一、功能
 
 | 能力 | 说明 |
 | --- | --- |
@@ -29,10 +27,8 @@
 | **领取队列按当前筛选** | 「一键领取全部（N）」的 N = 全部分类里仍有效、不在不领取名单、本地无「已领/已在库/区域不可用」记录的条目数 |
 | **结算页 0 元安全校验** | 自动下单前强制确认结算页总价为 0 元或出现「Add to library」免费按钮，否则中止并标记「价格异常」，绝不提交可能扣款的订单 |
 
-v1.0 已有且保留：Epic 账号登录（WebView）、一键领取（点获取 → 处理弹窗/年龄门/EULA → 结算页下单 → 成功判定）、
+同时支持：Epic 账号登录（WebView）、一键领取（点获取 → 处理弹窗/年龄门/EULA → 结算页下单 → 成功判定）、
 手动接管（人机验证/登录/PIN）、每日自动检查新限免并通知、关于与免责声明。
-
-**明确不做**：历史限免页（已从代码、布局、资源中彻底移除）；多地区合并查询（周免只查 CN 口径、手游只查 US 口径、0 元促销只查 CN 口径）。
 
 ### v2.0.1 修复（2026-12-27 模拟器登录实测暴露的两个问题）
 
@@ -152,7 +148,7 @@ CHECKOUT  把结算 iframe 地址作为顶层页面打开（页面为 Payment by
 - 中间结果弹窗：「领取完成 · 领取 0 · 已在库 0 · 跳过 15」（第一批 15 条）；清掉「需要本体」的 8 条后再跑一次：约 25 秒跑完，「领取 0 · 已在库 0 · 跳过 8（全部需要本体）」；这两次没有实际下单是因为该账号所有能领的条目都已在库里
 - 主页状态同步：UNBEATABLE 显示绿色「已在库」，一键领取全部数量 25 → 8（只剩需要本体的 8 条，以后拥有本体还能再试）
 
-**同版本更早的冒烟实测（未登录，第一台模拟器）：** 四个分类「周免 1 / 手游 1 / 礼包·DLC 16 / 发行商限免 7」、共 25 项；单行「✓ 领取 ↔ ✕ 不领取」切换 25↔24 并提示已恢复；点「刷新」后横幅变「↻ 点这里更新…」，点横幅无需再次验证即可回到 25 项；界面无「历史限免」入口；关于弹窗显示 v2.0.1。
+**同版本更早的冒烟实测（未登录，第一台模拟器）：** 四个分类「周免 1 / 手游 1 / 礼包·DLC 16 / 发行商限免 7」、共 25 项；单行「✓ 领取 ↔ ✕ 不领取」切换 25↔24 并提示已恢复；点「刷新」后横幅变「↻ 点这里更新…」，点横幅无需再次验证即可回到 25 项；关于弹窗显示 v2.0.1。
 
 **更早（v2.0 完整版时期）在已登录真实账号上跑通过、本版领取流程沿用同一份代码：**
 
@@ -177,7 +173,7 @@ CHECKOUT  把结算 iframe 地址作为顶层页面打开（页面为 Payment by
 
 ## 七、来源与致谢（公开信息层面）
 
-- **[vogler/free-games-claimer](https://github.com/vogler/free-games-claimer)**（AGPL-3.0）：Epic 网页领取流程、按钮文本与结算 iframe 选择经验（v1.0 起沿用）
+- **[vogler/free-games-claimer](https://github.com/vogler/free-games-claimer)**（AGPL-3.0）：Epic 网页领取流程、按钮文本与结算 iframe 选择经验
 - **[spin311/epic-free-games-claim](https://github.com/spin311/epic-free-games-claim)**（GPL-3.0）：`epicMobileGiveaways`（discover/home 货架与 purchase 状态解析）、`epicStoreSearch`（GraphQL `onSale` + `priceRange "[0, 0]"` 查询 0 元促销）、`epicOrderTotal` / `epicPurchaseDone`（结算页总价读取与完成文案）的思路参考
 
 许可证：**AGPL-3.0**（见 `LICENSE`）。
@@ -210,8 +206,7 @@ EpicAutoClaim-v1/
 │   └── BootReceiver.java         # 开机恢复定时
 ├── res/                          # 布局、颜色、主题、图标（mipmap）
 └── out/
-    ├── EpicAutoClaim-v2.0.1.apk  # 成品（本版）
-    └── EpicAutoClaim-v1.0.apk    # v1.0 基线重建包
+    └── EpicAutoClaim-v2.0.1.apk  # 成品
 ```
 
 ## 九、重新构建
